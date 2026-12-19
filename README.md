@@ -2,6 +2,8 @@
 
 **Yes.** On the unit tested here, both ports linked at 2,500 Mb/s and moved about 2.3 Gb/s in each direction using a stock FriendlyWrt driver. No custom build, driver swap or tweak was needed.
 
+**[Open the command reference in your browser](https://midians.github.io/NanoPi-R5C-FriendlyWrt-2.5GbE-Guide/docs/Network-Port-Speed-Command-Reference.html)**, with a copy button on every command.
+
 This repo explains how that was checked, so you can test your own NanoPi R5C (or a similar router) and see what your ports are really doing.
 
 ## Why this exists
@@ -59,7 +61,7 @@ iperf3 -c ROUTER-IP -R       # on the PC: router to PC
 | File | What it is |
 |---|---|
 | [docs/Network-Port-Speed-Command-Reference.pdf](docs/Network-Port-Speed-Command-Reference.pdf) | Full command reference: each command with its expected output, a common error and the fix |
-| [docs/Network-Port-Speed-Command-Reference.html](docs/Network-Port-Speed-Command-Reference.html) | The same guide with a copy button on every command. Download it and open it in a browser; GitHub only shows its source code |
+| [docs/Network-Port-Speed-Command-Reference.html](docs/Network-Port-Speed-Command-Reference.html) | The same guide with a copy button on every command. [Open it live](https://midians.github.io/NanoPi-R5C-FriendlyWrt-2.5GbE-Guide/docs/Network-Port-Speed-Command-Reference.html), or download it to use offline |
 | [netspeed.sh](netspeed.sh) | Small live speed meter for one port. Nothing to install: `sh netspeed.sh eth1` |
 
 FriendlyWrt also has live graphs built in: **Status > Realtime Graphs > Bandwidth**, with a tab for each port.
@@ -84,5 +86,9 @@ The WAN port needs a little more care than the LAN port:
 - [NanoPi R5C product page](https://www.friendlyelec.com/index.php?route=product/product&path=69&product_id=290)
 - [How to build FriendlyWrt](https://wiki.friendlyelec.com/wiki/index.php/How_to_Build_FriendlyWrt)
 - [OpenWrt forum: NanoPi R5C thread](https://forum.openwrt.org/t/nanopi-r5c-rockchip-rk3568b2-2-pcie-2-5gbps/148431)
+
+## License
+
+[MIT](LICENSE). You're free to use, adapt and share this, as long as you keep the license notice.
 
 This is an independent user guide, not affiliated with FriendlyElec or OpenWrt. Use it at your own risk, and back up your router before changing any settings.
