@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Network port speed: command reference</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>@page{size:Letter;margin:13mm 16mm 12mm}
+*{box-sizing:border-box}body{font:10.1pt/1.4 "Noto Sans","Ubuntu","DejaVu Sans",sans-serif;color:#1b2230;margin:0}
+h1{font-size:20pt;line-height:1.15;margin:0 0 2mm}h2{font-size:13pt;margin:5mm 0 1.6mm;padding-bottom:1mm;border-bottom:1.5px solid #1f5f8b;color:#174a6e;break-after:avoid}
+h3{font-size:10.8pt;margin:4mm 0 1mm;break-after:avoid}p{margin:0 0 2.2mm}.sub{color:#5a6475;margin-bottom:4mm}
+table{border-collapse:collapse;width:100%;margin:1.5mm 0 3mm;font-size:9.6pt;break-inside:avoid}th,td{text-align:left;vertical-align:top;padding:1.5mm 2.4mm;border-bottom:.6px solid #cdd4de}th{background:#eaf1f6;color:#174a6e}
+td.n{white-space:nowrap}.box{background:#eef6f0;border-left:3.5px solid #2c7a4b;padding:2.5mm 3.5mm;margin:0 0 3mm;break-inside:avoid}.warn{background:#fdf4e3;border-left-color:#b7791f}
+.box p:last-child{margin:0}pre{font:9.1pt/1.45 "Ubuntu Mono","DejaVu Sans Mono",monospace;background:#f3f5f8;border:.6px solid #d5dbe4;border-radius:3px;padding:2mm 3mm;margin:1mm 0 2.2mm;white-space:pre-wrap;break-inside:avoid}
+code{font:9.3pt "Ubuntu Mono","DejaVu Sans Mono",monospace;background:#f3f5f8;padding:0 .8mm;border-radius:2px}ul,ol{margin:0 0 2.5mm;padding-left:5.5mm}li{margin-bottom:1mm}.g{color:#2c7a4b;font-weight:700}.small{font-size:9pt;color:#5a6475}
+p code,li code,td code{white-space:nowrap}
+
+.ex{border-left:3px solid #2c7a4b;margin:0 0 2mm 3mm;padding:.5mm 0 .5mm 3mm;break-inside:avoid}.er{border-color:#b83232;margin-bottom:4mm}.exh{font-size:8.8pt;font-weight:700;color:#2c7a4b}.er .exh{color:#a12a2a}.ty{font-weight:400;color:#5a6475}.ex pre{font-size:8.3pt;line-height:1.35;margin:.6mm 0 1mm;padding:1.4mm 2.4mm;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere}.ex p{font-size:9.1pt;margin:0}.ex pre.bt{white-space:pre;font-family:"DejaVu Sans Mono",monospace;font-size:7.4pt;line-height:1.17}.cmd{break-after:avoid}.warn{break-inside:auto}
+.cmd{display:flex;align-items:center;gap:3mm;background:#f3f5f8;border:.6px solid #d5dbe4;border-radius:4px;padding:1.3mm 2.5mm 1.3mm 3mm;margin:1mm 0 1.6mm;break-inside:avoid}
+.cmd code{background:none;padding:0;white-space:pre-wrap;overflow-wrap:anywhere}.cmd .note{color:#5a6475;font-size:9pt;margin-left:auto;text-align:right}
+.warn .cmd{background:#fffaf0}.lab{font-weight:600;font-size:9.4pt;margin:2mm 0 .5mm;break-after:avoid}.warn .cmd:last-child{margin-bottom:0}
+button.cp{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #b9c4d1;border-radius:5px;background:#fff;color:#174a6e;cursor:pointer;padding:0}
+button.cp:hover{background:#eaf1f6}button.cp:focus-visible{outline:3px solid #1f5f8b;outline-offset:1px}button.cp.ok{background:#2c7a4b;border-color:#2c7a4b;color:#fff}
+.cmd .note+button.cp{margin-left:0}.cmd button.cp{margin-left:auto}button.in{width:24px;height:24px;margin-left:4px;vertical-align:middle}
+@media screen{.ex pre{font-size:13px;white-space:pre;overflow-x:auto;overflow-wrap:normal}.ex pre.bt{font-size:11.5px}.er pre{white-space:pre-wrap}.ex p{font-size:14.5px}.exh{font-size:13.5px}body{max-width:860px;margin:0 auto;padding:28px 22px 60px;font-size:16px}table{font-size:15px}h1{font-size:30px}h2{font-size:21px}h3{font-size:17px}code,pre{font-size:15px}.note,.cmd .note,.lab{font-size:14px}.prt{display:none}.wrap{overflow-x:auto}}
+@media print{body{font-size:9.8pt;line-height:1.36}h2{margin-top:4mm}h3{margin-top:3mm}.cmd{margin-bottom:1.2mm}.scr,button.cp{display:none}}
+@media(max-width:560px){.cmd{flex-wrap:wrap}.cmd code{flex:1 1 70%}.cmd .note{order:3;flex-basis:100%;text-align:left;margin:0}p code,li code,td code{white-space:normal}}
+
+.rd{filter:blur(2.6px);user-select:none;background:#dfe4ea;border-radius:2px}
+</style>
+<h1>Network port speed: command reference</h1><p class="sub">For FriendlyWrt / OpenWrt routers and Linux PCs. Replace <code>eth0</code> with your port's name. Under each command are its expected output and a common error, captured from a NanoPi R5C and a Linux PC. Private details such as addresses are blurred out. Replace <code>ROUTER-IP</code> and <code>PC-PORT</code> with your own. Lines marked <code>...</code> were cut to save space, and your numbers will differ.<span class="scr"> Click a copy icon to copy that command.</span><span class="prt"> For one-click copying, open the web page version: Network-Port-Speed-Command-Reference.html.</span></p>
+<table><tr><th>Test setup</th><th></th></tr><tr><td class="n">LAN port / WAN port</td><td><code>eth1</code> / <code>eth0</code>, both 2.5G</td></tr><tr><td class="n">Router address</td><td>your router's IP address, <code>ROUTER-IP</code> below (web GUI; terminal under Services &gt; Terminal)</td></tr><tr><td class="n">PC's 2.5G USB adapter</td><td><code>PC-PORT</code> below (find yours with <code>ip -br link</code>)</td></tr></table>
+<h2>1. What speed is a port, and what can it do?</h2>
+<h3>List the ports</h3><div class="cmd"><code>ip -br link</code></div><div class="ex"><div class="exh">Expected output</div><pre>lo          UNKNOWN   00:00:00:00:00:00 &lt;LOOPBACK,UP,LOWER_UP&gt;
+eth0        DOWN      <span class="rd" title="Private detail removed">xx:xx:xx:xx:xx:xx</span> &lt;NO-CARRIER,BROADCAST,MULTICAST,UP&gt;
+eth1        UP        <span class="rd" title="Private detail removed">xx:xx:xx:xx:xx:xx</span> &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt;
+br-lan      UP        <span class="rd" title="Private detail removed">xx:xx:xx:xx:xx:xx</span> &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt;
+phy0-sta0   UP        <span class="rd" title="Private detail removed">xx:xx:xx:xx:xx:xx</span> &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt;
+...</pre><p>The first column is the port name. <code>UP</code> means connected. <code>DOWN</code> with <code>NO-CARRIER</code> means no cable, as on this empty WAN port.</p></div><div class="ex er"><div class="exh">Common error <span class="ty">after typing <code>ip -br link show eth9</code></span></div><pre>Device &quot;eth9&quot; does not exist.</pre><p><b>Fix:</b> That port name isn't on this device. Run the command without a name to list the real ones.</p></div>
+<h3>Show the current speed of every port at once</h3><div class="cmd"><code>for p in /sys/class/net/*; do echo "${p##*/}: $(cat $p/speed 2>/dev/null) Mb/s"; done</code></div><div class="ex"><div class="exh">Expected output</div><pre>br-lan: 2500 Mb/s
+eth0: -1 Mb/s
+eth1: 2500 Mb/s
+phy0-sta0:  Mb/s
+tailscale0: -1 Mb/s
+...</pre><p><code>eth1</code> is linked at 2.5G. <code>eth0</code> has no cable. Wi-Fi and virtual ports show a blank or −1, which is normal.</p></div><div class="ex er"><div class="exh">Common error <span class="ty">after typing <code>cat /sys/class/net/wlo1/speed</code></span></div><pre>cat: /sys/class/net/wlo1/speed: Invalid argument</pre><p><b>Fix:</b> This appears if you read one port's speed directly and it is Wi-Fi, or switched off. The full command above hides this message.</p></div><p>Blank or −1 means no cable, or not a wired port.</p>
+<h3>Full details for one port</h3><div class="cmd"><code>ethtool eth0</code></div><div class="ex"><div class="exh">Expected output</div><pre>Settings for eth1:
+        Supported link modes:   10baseT/Half 10baseT/Full
+                                100baseT/Half 100baseT/Full
+                                1000baseT/Full
+                                2500baseT/Full
+...
+        Link partner advertised link modes:  ...
+                                             1000baseT/Full
+                                             2500baseT/Full
+...
+        Speed: 2500Mb/s
+        Duplex: Full
+        Auto-negotiation: on
+...
+        Link detected: yes</pre><p>A healthy 2.5G port (this is the LAN port, <code>eth1</code>). With <b>no cable</b>, the same lines read <code>Speed: Unknown!</code>, <code>Duplex: Unknown! (255)</code> and <code>Link detected: no</code>.</p></div><div class="ex er"><div class="exh">Common error <span class="ty">after typing <code>ethtool eth9</code></span></div><pre>Settings for eth9:
+Cannot get device settings: No such device</pre><p><b>Fix:</b> The port name is wrong. Check it with <code>ip -br link</code>. On Ubuntu the wording is <code>netlink error: No such device</code>.</p></div>
+<table><tr><th>Line in the output</th><th>What it tells you</th></tr>
+<tr><td class="n">Supported link modes</td><td>What the <b>hardware can do</b>. <code>2500baseT/Full</code> here means it is a 2.5G port.</td></tr>
+<tr><td class="n">Link partner advertised</td><td>What the <b>other end</b> (switch or PC) can do.</td></tr>
+<tr><td class="n">Speed / Duplex</td><td>What the link is <b>running at now</b>. You want <code>2500Mb/s</code> and <code>Full</code>.</td></tr>
+<tr><td class="n">Link detected</td><td><code>no</code> means no cable, or nothing at the other end.</td></tr></table>
+<h3>Which driver and chip?</h3><div class="cmd"><code>ethtool -i eth0</code></div><div class="ex"><div class="exh">Expected output</div><pre>driver: r8125
+version: 9.016.01-NAPI-g61ed2fd
+firmware-version:
+expansion-rom-version:
+bus-info: 0002:21:00.0
+...</pre><p>The <code>driver</code> line is the one that matters. Blank firmware lines are normal here.</p></div><div class="ex er"><div class="exh">Common error <span class="ty">after typing <code>ethtool -i eth9</code></span></div><pre>Cannot get driver information: No such device</pre><p><b>Fix:</b> The port name is wrong. Virtual ports can also have little or no driver information.</p></div><div class="cmd"><code>dmesg | grep -iE 'r8125|r8169|eth0|eth1'</code><span class="note">on the router</span></div><div class="ex"><div class="exh">Expected output</div><pre>[   17.167273] r8125 Ethernet controller driver 9.016.01-NAPI-g61ed2fd loaded
+[   17.167570] r8125 0002:21:00.0: enabling device (0000 -&gt; 0003)
+[   17.180945] r8125 0001:11:00.0: enabling device (0000 -&gt; 0003)
+...
+[   36.377599] r8125: eth1: link up</pre><p>The driver loaded, and it found two network chips (two <code>enabling device</code> lines).</p></div><div class="ex er"><div class="exh">Common error</div><pre>dmesg: read kernel buffer failed: Operation not permitted</pre><p><b>Fix:</b> Ubuntu only lets administrators read this log. Put <code>sudo</code> in front of <code>dmesg</code>. On the router you are already root.</p></div><div class="cmd"><code>lsusb -t</code><span class="note">on a PC, for USB adapters</span></div><div class="ex"><div class="exh">Expected output</div><pre>/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/12p, 480M
+    |__ Port 005: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 480M
+...
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/4p, 10000M
+    |__ Port 003: Dev 002, If 0, Class=Vendor Specific Class, Driver=r8152, 5000M</pre><p>The last line is the PC's 2.5G adapter: driver <code>r8152</code>, running at <b>5000M</b>.</p></div><div class="ex er"><div class="exh">Common error <span class="ty">after typing <code>lsusb -T</code></span></div><pre>lsusb: invalid option -- &#x27;T&#x27;
+Usage: lsusb [options]...</pre><p><b>Fix:</b> Options are case-sensitive: use a small <code>-t</code>.</p></div><p>In <code>lsusb -t</code>, a 2.5G adapter should show <b>5000M</b> or more. <b>480M</b> means a USB 2.0 connection, which is too slow.</p>
+<h2>2. What result should I expect?</h2>
+<table><tr><th>Port class</th><th>Speed shown by ethtool</th><th>Good <code>iperf3</code> result</th><th>Same thing in file-copy terms</th></tr>
+<tr><td>Fast Ethernet (10/100)</td><td>100Mb/s</td><td>about 94 Mb/s</td><td>about 12 MB/s</td></tr><tr><td>Gigabit</td><td>1000Mb/s</td><td>about 940 Mb/s</td><td>about 118 MB/s</td></tr>
+<tr><td><b>2.5 Gigabit</b></td><td>2500Mb/s</td><td><b>about 2.35 Gb/s</b></td><td>about 294 MB/s</td></tr><tr><td>5 Gigabit</td><td>5000Mb/s</td><td>about 4.7 Gb/s</td><td>about 588 MB/s</td></tr><tr><td>10 Gigabit</td><td>10000Mb/s</td><td>about 9.4 Gb/s</td><td>about 1,175 MB/s</td></tr></table>
+<p>Small <b>b</b> is bits (network speed); capital <b>B</b> is bytes (file size). Divide bits by 8 to get bytes.</p>
+<h2>3. Test the real speed with iperf3</h2>
+<p>It needs two devices. One waits as the server and the other runs the test. Stop the server with Ctrl+C.</p>
+<p class="lab">On the router (LAN side)</p><div class="cmd"><code>iperf3 -s</code></div><div class="ex"><div class="exh">Expected output</div><pre>-----------------------------------------------------------
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+Accepted connection from <span class="rd" title="Private detail removed">xx.xx.xx.x</span>, port 26954
+[  5] local <span class="rd" title="Private detail removed">xx.xx.xx.xxx</span> port 5201 connected to <span class="rd" title="Private detail removed">xx.xx.xx.x</span> port 26968
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec   257 MBytes  2.16 Gbits/sec                  
+...
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-4.01   sec  1.08 GBytes  2.30 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #2)
+-----------------------------------------------------------</pre><p>It waits at <code>Server listening</code> until a test arrives, then prints the results. It looks idle until then; that is normal.</p></div><div class="ex er"><div class="exh">Common error</div><pre>iperf3: error - unable to start listener for connections: Address already in use
+iperf3: exiting</pre><p><b>Fix:</b> A server is already running on this device. Use that one, or stop it with <code>killall iperf3</code>.</p></div><p class="lab">On the PC</p><div class="cmd"><code>iperf3 -c ROUTER-IP</code><span class="note">PC to router</span></div><div class="ex"><div class="exh">Expected output</div><pre>Connecting to host <span class="rd" title="Private detail removed">xx.xx.xx.x</span>, port 5201
+[  5] local <span class="rd" title="Private detail removed">xx.xx.xx.xxx</span> port 57616 connected to <span class="rd" title="Private detail removed">xx.xx.xx.x</span> port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec   244 MBytes  2.04 Gbits/sec    0   1.97 MBytes       
+[  5]   1.00-2.00   sec   280 MBytes  2.35 Gbits/sec    0   1.97 MBytes       
+[  5]   2.00-3.00   sec   281 MBytes  2.36 Gbits/sec    0   1.97 MBytes       
+...
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec  2.70 GBytes  2.32 Gbits/sec    0             sender
+[  5]   0.00-10.00  sec  2.70 GBytes  2.32 Gbits/sec                  receiver
+
+iperf Done.</pre><p>The <b>receiver</b> line is your result: 2.32 Gb/s here. <code>Retr</code> is 0, which is ideal.</p></div><div class="ex er"><div class="exh">Common error</div><pre>iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Connection refused</pre><p><b>Fix:</b> The router was reached, but no server is running. Start <code>iperf3 -s</code> there first.</p></div><div class="cmd"><code>iperf3 -c ROUTER-IP -R</code><span class="note">router to PC</span></div><div class="ex"><div class="exh">Expected output</div><pre>Connecting to host <span class="rd" title="Private detail removed">xx.xx.xx.x</span>, port 5201
+Reverse mode, remote host <span class="rd" title="Private detail removed">xx.xx.xx.x</span> is sending
+[  5] local <span class="rd" title="Private detail removed">xx.xx.xx.xxx</span> port 60008 connected to <span class="rd" title="Private detail removed">xx.xx.xx.x</span> port 5201
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec   266 MBytes  2.23 Gbits/sec                  
+...
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec  2.73 GBytes  2.34 Gbits/sec    0             sender
+[  5]   0.00-10.00  sec  2.72 GBytes  2.34 Gbits/sec                  receiver
+
+iperf Done.</pre><p><code>Reverse mode</code> confirms the router is the one sending.</p></div><div class="ex er"><div class="exh">Common error</div><pre>iperf3: error - the server is busy running a test. try again later</pre><p><b>Fix:</b> A server handles one test at a time. Wait for the other test to finish.</p></div><div class="cmd"><code>iperf3 -c ROUTER-IP --bidir</code><span class="note">both directions at once</span></div><div class="ex"><div class="exh">Expected output</div><pre>[ ID][Role] Interval           Transfer     Bitrate         Retr
+[  5][TX-C]   0.00-10.00  sec  1.92 GBytes  1.65 Gbits/sec    0    sender
+[  5][TX-C]   0.00-10.01  sec  1.92 GBytes  1.65 Gbits/sec         receiver
+[  7][RX-C]   0.00-10.00  sec  2.68 GBytes  2.30 Gbits/sec    0    sender
+[  7][RX-C]   0.00-10.01  sec  2.67 GBytes  2.29 Gbits/sec         receiver</pre><p><code>TX-C</code> is PC to router; <code>RX-C</code> is router to PC. It is normal for one direction to be slower when both run at once.</p></div><div class="ex er"><div class="exh">Common error <span class="ty">after typing <code>iperf3 -c WRONG-IP --bidir</code></span></div><pre>iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: No route to host</pre><p><b>Fix:</b> Nothing answers at that address. Check the IP address and the cable.</p></div>
+<p>Read the <b>receiver</b> line at the bottom. In the <b>Retr</b> column, 0 or a small number is healthy; thousands suggests a bad cable or an overloaded device.</p>
+<div class="box warn"><p><b>Testing a WAN port:</b> the router's firewall blocks incoming connections there. Run the server on the other device and the tests on the router. Replace <code>OTHER-DEVICE-IP</code> with that device's address. Never connect a router's LAN and WAN ports to the same switch.</p><div class="cmd"><code>iperf3 -s</code><span class="note">on the other device</span></div><div class="ex"><div class="exh">Expected output</div><pre>-----------------------------------------------------------
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+Accepted connection from <span class="rd" title="Private detail removed">xx.xx.xx.x</span>, port 26954
+[  5] local <span class="rd" title="Private detail removed">xx.xx.xx.xxx</span> port 5201 connected to <span class="rd" title="Private detail removed">xx.xx.xx.x</span> port 26968
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec   257 MBytes  2.16 Gbits/sec                  
+...
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-4.01   sec  1.08 GBytes  2.30 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #2)
+-----------------------------------------------------------</pre><p>The address after <code>Accepted connection from</code> is the router's.</p></div><div class="ex er"><div class="exh">Common error</div><pre>iperf3: error - unable to start listener for connections: Address already in use
+iperf3: exiting</pre><p><b>Fix:</b> Same as above: a server is already running on this device.</p></div><div class="cmd"><code>iperf3 -c OTHER-DEVICE-IP</code><span class="note">on the router: router to device</span></div><div class="ex"><div class="exh">Expected output</div><pre>Connecting to host <span class="rd" title="Private detail removed">xx.xx.xx.xxx</span>, port 5201
+[  5] local <span class="rd" title="Private detail removed">xx.xx.xx.x</span> port 26968 connected to <span class="rd" title="Private detail removed">xx.xx.xx.xxx</span> port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec   260 MBytes  2.18 Gbits/sec    0    680 KBytes
+[  5]   1.00-2.00   sec   280 MBytes  2.35 Gbits/sec    0    793 KBytes
+...
+[  5]   0.00-4.00   sec  1.08 GBytes  2.31 Gbits/sec    0    sender
+[  5]   0.00-4.01   sec  1.08 GBytes  2.30 Gbits/sec         receiver</pre><p>Captured from the router to the PC over the LAN port. The WAN port's own result was 2.32 Gb/s.</p></div><div class="ex er"><div class="exh">Common error</div><pre>iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Resource temporarily unavailable</pre><p><b>Fix:</b> You ran it without replacing <code>OTHER-DEVICE-IP</code>, so there was no real address to connect to.</p></div><div class="cmd"><code>iperf3 -c OTHER-DEVICE-IP -R</code><span class="note">on the router: device to router</span></div><div class="ex"><div class="exh">Expected output</div><pre>[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-4.01   sec  1.07 GBytes  2.29 Gbits/sec    0    sender
+[  5]   0.00-4.00   sec  1.06 GBytes  2.28 Gbits/sec         receiver</pre><p>Only the closing lines are shown.</p></div><div class="ex er"><div class="exh">Common error</div><pre>iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Connection refused</pre><p><b>Fix:</b> No server is running on the other device. You also see this if you run the test <i>toward</i> a WAN port, because the router's firewall refuses it.</p></div></div>
+<h2>4. Watch traffic live</h2>
+<p>These show traffic that is flowing now, so start an <code>iperf3</code> test or a large file copy first. For a longer test, add <code>-t 60</code>.</p>
+<h3>On the router: graphs in the web GUI (nothing to install)</h3><p><b>Status &gt; Realtime Graphs &gt; Bandwidth</b>, then choose the <code>eth0</code> or <code>eth1</code> tab.</p>
+<h3>On the PC: btop (like bpytop)</h3><div class="cmd"><code>btop</code></div><div class="ex"><div class="exh">Expected output</div><pre class="bt">╭─┐³net┌┐<span class="rd" title="Private detail removed">xx.xx.xx.xxx</span>┌─────────────────────────┐sync┌┐auto┌┐zero┌┐&lt;b <span class="rd" title="Private detail removed">xxxxxxxxxx</span> n&gt;┌╮
+│381M                                                                              │
+│                                                                                  │
+│                                              ⢠⣴⣤⣧⣤⣤⣤⣤⣤                           │
+│                                              ⢸⣿⣿⣿⣿⣿⣿⣿⣿                           │
+│                                              ⢸⣿⣿⣿⣿⣿⣿⣿⣿                           │
+│                                              ⢸⣿⣿⣿⣿⣿⣿⣿⣿╭─┐download┌──────────────╮│
+│                                              ⢸⣿⣿⣿⣿⣿⣿⣿⣿│▼ 292 MiB/s  (2.28 Gibps)││
+│                                              ⢸⣿⣿⣿⣿⣿⣿⣿⣿│▼ Top:       (2.37 Gibps)││
+│                                             ⢀⣸⣿⣿⣿⣿⣿⣿⣿⣿│▼ Total:         34.4 GiB││
+│                                             ⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉│                         ││
+│                                                       │▲ 607 KiB/s  (4.74 Mibps)││
+│                                                       │▲ Top:       (5.43 Mibps)││
+│                                                       │▲ Total:         26.2 GiB││
+│                                                       ╰─┘upload└────────────────╯│
+│                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯</pre><p>Trimmed, showing only the network panel during a speed test. btop's <b>Gibps</b> is a slightly larger unit: 2.28 Gibps is about 2.45 Gb/s, including packet overhead.</p></div><div class="ex er"><div class="exh">Common error</div><pre>-bash: btop: command not found</pre><p><b>Fix:</b> It isn't installed there. This is what the test router shows, so use its web graphs instead. On Ubuntu: <code>sudo apt install btop</code>.</p></div><p>Press <b>b</b> or <b>n</b> to change which network port is shown, <b>1</b>, <b>2</b> and <b>4</b> to hide the other panels, and <b>q</b> to quit.</p>
+<h3>On any Linux device: netspeed.sh (nothing to install)</h3><p>A small script saved alongside this document. It draws a live bar scaled to the port's link speed. Press Ctrl+C to stop.</p>
+<div class="cmd"><code>sh netspeed.sh PC-PORT</code></div><div class="ex"><div class="exh">Expected output</div><pre>16:28:06  <span class="rd" title="Private detail removed">xxxxxxxxxxxxxxx</span> (link 2500 Mb/s)
+  IN  [#######################################.]  2448 Mb/s
+  OUT [........................................]     5 Mb/s
+16:28:07  <span class="rd" title="Private detail removed">xxxxxxxxxxxxxxx</span> (link 2500 Mb/s)
+  IN  [#######################################.]  2476 Mb/s
+  OUT [........................................]     5 Mb/s</pre><p>Captured during a speed test. It reads a little higher than iperf3 because it also counts packet overhead.</p></div><div class="ex er"><div class="exh">Common error</div><pre>sh: 0: cannot open netspeed.sh: No such file</pre><p><b>Fix:</b> You are in a different folder. Use <code>cd</code> to go to the folder that holds the script. If it prints <code>Usage:</code> and a list of ports, the port name was wrong.</p></div>
+
+<h3>Optional extras</h3><p><code>bmon</code> and <code>nload</code> also draw live graphs. To install them on Ubuntu, use the command below. Both, and <code>btop</code>, are offered for FriendlyWrt too, but its web graphs already do the job. If you do add one, install just that package and avoid <code>apk upgrade</code>, which replaces many packages at once and could break a working router.</p><div class="cmd"><code>sudo apt install bmon nload</code><span class="note">Ubuntu PC</span></div><div class="ex"><div class="exh">Expected output</div><pre>Reading package lists...
+Building dependency tree...
+Reading state information...
+The following NEW packages will be installed:
+  bmon libconfuse-common libconfuse2 nload
+0 upgraded, 4 newly installed, 0 to remove and 0 not upgraded.
+...</pre><p>From a trial run. The real install continues with <code>Unpacking</code> and <code>Setting up</code> lines.</p></div><div class="ex er"><div class="exh">Common error <span class="ty">after typing <code>apt install bmon nload</code></span></div><pre>E: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?</pre><p><b>Fix:</b> <code>sudo</code> was left off. <code>E: Unable to locate package</code> means the name is misspelled, or you need <code>sudo apt update</code> first.</p></div>
+<h2>5. Check a port's health</h2>
+<div class="cmd"><code>ip -s link show eth0</code><span class="note">errors and dropped should stay at or near 0</span></div><div class="ex"><div class="exh">Expected output</div><pre>3: eth1: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 ... state UP ...
+    link/ether <span class="rd" title="Private detail removed">xx:xx:xx:xx:xx:xx</span> brd ff:ff:ff:ff:ff:ff
+    RX:   bytes  packets errors dropped  missed   mcast
+    15648911985 11057454      0       0       0     362
+    TX:   bytes  packets errors dropped carrier collsns
+    17412080861 12145930      0       0       0       0</pre><p>From the LAN port, <code>eth1</code>. RX is received and TX is sent. Zeros under <code>errors</code> and <code>dropped</code> mean a healthy port.</p></div><div class="ex er"><div class="exh">Common error <span class="ty">after typing <code>ip -s link show eth9</code></span></div><pre>Device &quot;eth9&quot; does not exist.</pre><p><b>Fix:</b> The port name is wrong. Check it with <code>ip -br link</code>.</p></div><div class="cmd"><code>dmesg | grep -iE 'eth.*link (is )?(up|down)'</code><span class="note">repeated up/down = cable or port trouble</span></div><div class="ex"><div class="exh">Expected output</div><pre>[   36.377599] r8125: eth1: link up
+[ 5275.607552] r8125: eth1: link down
+[ 5279.358686] r8125: eth0: link up
+[ 5349.758661] r8125: eth0: link down
+[ 5352.649848] r8125: eth1: link up</pre><p>Each line is a cable going in or out; these are from the cable swap during testing. The number is seconds since startup. Many up/down pairs you didn't cause mean trouble.</p></div><div class="ex er"><div class="exh">Common error</div><pre>dmesg: read kernel buffer failed: Operation not permitted</pre><p><b>Fix:</b> On Ubuntu, put <code>sudo</code> in front of <code>dmesg</code>. No output at all usually means the port has a different name, so replace <code>eth</code> in the command.</p></div>
+<h2>6. When a 2.5G port isn't giving 2.5G</h2>
+<table><tr><th>What you see</th><th>Likely cause and next step</th></tr>
+<tr><td>2500baseT missing from <b>Supported</b></td><td>The port isn't 2.5G, or the wrong driver is loaded. Check <code class="c">ethtool -i eth0</code>.</td></tr>
+<tr><td>Supported, but <b>Speed: 1000Mb/s</b></td><td>The other end or the cable is the limit. Check "Link partner advertised", try another switch port, and use a Cat 5e or better cable.</td></tr>
+<tr><td><b>Speed: 100Mb/s</b></td><td>Almost always a damaged cable or connector.</td></tr>
+<tr><td><b>Speed: Unknown!</b></td><td>No cable, or the other end is off.</td></tr>
+<tr><td>Speed is 2500, but iperf3 is slow</td><td>Check the other device too: USB 2.0 connection, busy processor, or Wi-Fi somewhere in the path. Run <code class="c">top</code> on the router during the test.</td></tr>
+<tr><td>iperf3 is fast, but the internet is slow</td><td>The port is fine. The limit is the internet plan, the main router, or a Wi-Fi uplink.</td></tr></table>
+<h2>7. Checklist for any new router</h2>
+<ol><li>Run <code class="c">ethtool eth0</code> on each port: is 2500baseT listed as supported?</li><li>Connect a cable to a 2.5G switch: does Speed say 2500Mb/s?</li><li>Run <code>iperf3</code> in both directions: is it about 2.35 Gb/s?</li><li>Run <code class="c">ip -s link</code>: are errors still at 0?</li><li>Repeat for the other port, moving the one cable between them. Moving it off LAN will disconnect your PC from the router, so plan for that.</li></ol>
+<script>
+const I='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+const K='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>';
+async function put(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity=0;document.body.append(a);a.select();const r=document.execCommand("copy");a.remove();return r}}
+for(const c of document.querySelectorAll(".cmd code, code.c")){const b=document.createElement("button"),t=c.textContent;b.className="cp"+(c.matches(".c")?" in":"");b.type="button";b.title="Copy";b.setAttribute("aria-label","Copy command: "+t);b.innerHTML=I;
+c.matches(".c")?c.after(b):c.parentElement.append(b);
+b.onclick=async()=>{const ok=await put(t);if(ok){b.innerHTML=K;b.classList.add("ok");b.title="Copied"}else{getSelection().selectAllChildren(c);b.title="Press Ctrl+C to copy"}setTimeout(()=>{b.innerHTML=I;b.classList.remove("ok");b.title="Copy"},1500)}}
+</script></html>
